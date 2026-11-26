@@ -128,11 +128,12 @@
   <header>
     <div class="eyebrow">1 – 25 de diciembre de 2026</div>
     <h1>Adviento del koala</h1>
-    <p class="lede">El cuaderno de los elfos de casa: qué meter cada noche en el cajón, qué preparar antes y qué hay que comprar. Las notas del koala van impresas aparte.</p>
+    <p class="lede">El cuaderno de los elfos de casa: qué meter cada noche en el cajón, qué preparar antes y qué hay que comprar. Las notas del koala para imprimir están en la pestaña Notas.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Secciones">
     <button role="tab" id="tab-noche" aria-selected="true" data-view="noche">Esta noche</button>
+    <button role="tab" id="tab-notas" aria-selected="false" data-view="notas">Notas</button>
     <button role="tab" id="tab-dias" aria-selected="false" data-view="dias">Los 25 días</button>
     <button role="tab" id="tab-compra" aria-selected="false" data-view="compra">Compra</button>
     <button role="tab" id="tab-reglas" aria-selected="false" data-view="reglas">Reglas de oro</button>
@@ -168,6 +169,32 @@
         <li><b>El cofre no lleva un regalo grande</b>, sino un plan para las vacaciones (26 dic – 5 ene). Así no le quita protagonismo a Papá Noel ni a los Reyes, y rellena los días muertos de después.</li>
       </ul>
       <p style="margin-top:18px"><button class="reset" id="reset" type="button">Borrar todas las marcas</button> <span class="small" id="reset-msg"></span></p>
+    </section>
+    <section id="view-notas" data-panel="notas" hidden>
+      <h2 style="margin-top:4px">Las notas del koala</h2>
+      <p style="margin-top:0">5 hojas A4 con las 25 notas y las piezas extra: las pistas 2 y 3 del día 10, el sello "RECIBIDA", la etiqueta del cofre y el vale del cofre.</p>
+      <div class="tonight" style="border-color:var(--red)">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn" href="notas-koala.pdf" target="_blank" rel="noopener">Abrir las notas (PDF)</a>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px">Cómo imprimirlas desde el móvil</div>
+          <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+            <li><b>iPhone:</b> abre el PDF, toca Compartir y luego "Imprimir" (hace falta una impresora wifi). Si no tienes, toca "Guardar en Archivos" y lo imprimes desde el ordenador.</li>
+            <li><b>Android:</b> abre el PDF, toca ⋮ y luego "Imprimir" o "Compartir".</li>
+            <li><b>Sin impresora:</b> manda el PDF por WhatsApp o correo a una copistería y pide "a color, A4, papel de 160 gramos". Cuesta un par de euros.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px">Antes de meterlas en los cajones</div>
+          <ul style="margin:0;padding-left:20px;display:grid;gap:6px">
+            <li>Recorta por la línea discontinua y dobla cada nota en cuatro: queda de 4,5 × 3,2 cm.</li>
+            <li>Escribe su nombre a mano en la nota 1 y en la etiqueta del cofre.</li>
+            <li>Firma cada nota con el nombre que le ponga al koala (la del día 1 va sin firmar).</li>
+            <li>Los números del candado (días 7, 14 y 21) se escriben a mano en las casillas rojas.</li>
+          </ul>
+        </div>
+      </div>
     </section>
     <section id="view-pareja" data-panel="pareja" hidden>
       <h2 style="margin-top:4px">Pasar las marcas al otro móvil</h2>
@@ -273,7 +300,7 @@
     if (t === 0) {
       const pre = [
         ["pre-compra", "Comprar todo lo de la lista (pestaña Compra)"],
-        ["pre-imprimir", "Imprimir el PDF de las notas en color"],
+        ["pre-imprimir", "Imprimir las notas en color (pestaña Notas)"],
         ["pre-recortar", "Recortar y doblar las notas en cuatro"],
         ["pre-caja", "Preparar la caja maestra con sobres numerados del 1 al 25, en un sitio alto"],
         ["pre-candado", "Fijar la combinación del candado y apuntarla en el móvil"],
@@ -367,8 +394,8 @@
   }
   tabs.forEach((b) => b.addEventListener("click", () => { show(b.dataset.view); try { history.replaceState(null, "", "#" + b.dataset.view); } catch (e) {} }));
   const h = (location.hash || "").slice(1);
-  if (["noche", "dias", "compra", "reglas", "pareja"].includes(h)) show(h);
-  window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (["noche", "dias", "compra", "reglas", "pareja"].includes(v)) show(v); });
+  if (["noche", "notas", "dias", "compra", "reglas", "pareja"].includes(h)) show(h);
+  window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (["noche", "notas", "dias", "compra", "reglas", "pareja"].includes(v)) show(v); });
 
   let armed = false;
   document.getElementById("reset").addEventListener("click", (e) => {
