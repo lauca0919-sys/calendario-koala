@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5f45">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Koala">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>Adviento del koala</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Gochi+Hand&display=swap">
+<style>
+  /* Layout: una sola columna estrecha tipo "libreta de elfo" para el móvil; franja de bastón de caramelo arriba, tarjetas de madera clara para cada noche */
+  :root {
+    --bg: #f7f1e8;
+    --panel: #fffdf9;
+    --wood: #ead9bd;
+    --ink: #2b2420;
+    --muted: #76695d;
+    --line: #e2d4c0;
+    --red: #c8312b;
+    --green: #1f5f45;
+    --teal: #3f9e97;
+    --teal-soft: #e3f3f1;
+    --red-soft: #fbe9e7;
+    --display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+    --body: "Nunito", system-ui, -apple-system, sans-serif;
+    --hand: "Gochi Hand", "Comic Sans MS", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1916; --panel: #26221e; --wood: #3a3128; --ink: #f3ebe1; --muted: #b5a797;
+      --line: #3d352d; --red: #ef6a5f; --green: #6cc49a; --teal: #6ccbc3; --teal-soft: #1f3533; --red-soft: #3a2220;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1916; --panel: #26221e; --wood: #3a3128; --ink: #f3ebe1; --muted: #b5a797;
+    --line: #3d352d; --red: #ef6a5f; --green: #6cc49a; --teal: #6ccbc3; --teal-soft: #1f3533; --red-soft: #3a2220;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+  .wrap { max-width: 720px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+  .candy { height: 10px; background: repeating-linear-gradient(135deg, var(--red) 0 10px, var(--panel) 10px 20px); }
+
+  header { padding-block: 22px 8px; }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 7vw, 40px); line-height: 1.1; margin: 0; color: var(--red); text-wrap: balance; }
+  .lede { color: var(--muted); margin: 6px 0 0; max-width: 60ch; }
+
+  nav.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 14px; }
+  nav.tabs button {
+    font: 600 14px var(--body); padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--panel); color: var(--ink); cursor: pointer;
+  }
+  nav.tabs button[aria-selected="true"] { background: var(--green); border-color: var(--green); color: var(--panel); }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+  h2 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 26px 0 10px; color: var(--green); text-wrap: balance; }
+  .eyebrow { font: 700 11px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  /* Tarjeta "esta noche" */
+  .tonight { background: var(--panel); border: 2px solid var(--green); border-radius: 16px; padding: 18px; display: grid; gap: 12px; }
+  .tonight .head { display: flex; align-items: center; gap: 14px; }
+  .bignum { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--red); color: #fff; font: 700 26px var(--display); display: grid; place-items: center; }
+  .tonight h3 { font: 600 20px var(--display); margin: 0; }
+  .tonight .when { color: var(--muted); font-size: 13px; }
+  .kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; }
+  .kv dt { font-weight: 700; color: var(--muted); font-size: 13px; padding-top: 1px; }
+  .kv dd { margin: 0; min-width: 0; }
+  .note-quote { font-family: var(--hand); font-size: 18px; line-height: 1.25; background: var(--wood); border-radius: 10px; padding: 10px 12px; }
+
+  /* Lista de días */
+  .days { display: grid; gap: 8px; }
+  .day { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .day > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; }
+  .day > summary::-webkit-details-marker { display: none; }
+  .dnum { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font: 700 18px var(--display); color: #fff; background: var(--teal); }
+  .day.t-plan .dnum { background: var(--green); }
+  .day.t-lock .dnum { background: var(--red); }
+  .day.today { border: 2px solid var(--red); }
+  .day.done { opacity: .62; }
+  .day.done .dtitle { text-decoration: line-through; text-decoration-color: var(--muted); }
+  .dtitle { font-weight: 700; min-width: 0; }
+  .dsub { font-size: 13px; color: var(--muted); }
+  .chip { font: 700 11px var(--body); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .chip.cosa { background: var(--teal-soft); color: var(--teal); }
+  .chip.plan { background: var(--teal-soft); color: var(--green); }
+  .chip.el { background: var(--red-soft); color: var(--red); }
+  .day .body { padding: 0 12px 14px 64px; display: grid; gap: 10px; }
+  @media (max-width: 480px) { .day .body { padding-left: 12px; } .kv { grid-template-columns: 1fr; gap: 0 0; } .kv dt { margin-top: 6px; } }
+
+  .check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; padding: 4px 0; }
+  .check input { width: 20px; height: 20px; accent-color: var(--green); margin-top: 1px; flex: none; }
+  .check.big { font-weight: 700; }
+
+  /* Compra */
+  .shop { display: grid; gap: 14px; }
+  .shop section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .shop h3 { font: 600 16px var(--display); margin: 0 0 6px; }
+  .price { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; margin-left: auto; padding-left: 10px; }
+  .shop .check { display: flex; }
+  .shop .check span.t { flex: 1; min-width: 0; }
+  .total { font: 600 15px var(--display); color: var(--green); margin-top: 6px; }
+
+  .tips { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .tips li { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .tips b { color: var(--green); }
+  .progress { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+  .progress > i { display: block; height: 100%; background: var(--green); width: 0; transition: width .3s; }
+  @media (prefers-reduced-motion: reduce) { .progress > i { transition: none; } }
+  .small { font-size: 13px; color: var(--muted); }
+  .btn { font: 700 14px var(--body); padding: 10px 16px; border-radius: 999px; border: 1.5px solid var(--green); background: var(--green); color: var(--panel); cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn.ghost { background: none; color: var(--green); }
+  .reset { font: 600 13px var(--body); background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="candy" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">1 – 25 de diciembre de 2026</div>
+    <h1>Adviento del koala</h1>
+    <p class="lede">El cuaderno de los elfos de casa: qué meter cada noche en el cajón, qué preparar antes y qué hay que comprar. Las notas del koala van impresas aparte.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button role="tab" id="tab-noche" aria-selected="true" data-view="noche">Esta noche</button>
+    <button role="tab" id="tab-dias" aria-selected="false" data-view="dias">Los 25 días</button>
+    <button role="tab" id="tab-compra" aria-selected="false" data-view="compra">Compra</button>
+    <button role="tab" id="tab-reglas" aria-selected="false" data-view="reglas">Reglas de oro</button>
+    <button role="tab" id="tab-pareja" aria-selected="false" data-view="pareja">Entre los dos</button>
+  </nav>
+
+  <main>
+    <section id="view-noche" data-panel="noche"></section>
+    <section id="view-dias" data-panel="dias" hidden>
+      <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <p class="small" style="margin:0">Marca cada día cuando el cajón esté cargado. Toca un día para ver el detalle.</p>
+        <span class="small"><b id="done-count">0</b> de 25 listos</span>
+      </div>
+      <div class="progress" style="margin:8px 0 14px"><i id="done-bar"></i></div>
+      <div class="days" id="days"></div>
+    </section>
+    <section id="view-compra" data-panel="compra" hidden>
+      <p class="small" style="margin-top:0">Precios orientativos. Todo lo pequeño se encuentra en bazares y en tiendas tipo Flying Tiger, Action o Pepco. Comprad este fin de semana (28–29 de noviembre).</p>
+      <div class="shop" id="shop"></div>
+      <p class="total" id="shop-total"></p>
+    </section>
+    <section id="view-reglas" data-panel="reglas" hidden>
+      <ul class="tips">
+        <li><b>Cargad el cajón la noche anterior, nunca todos a la vez.</b> A los 8 años se mira a escondidas, seguro. Guardad las 25 notas dobladas y los detalles en una "caja maestra" en un armario alto, en sobres numerados.</li>
+        <li><b>Alarma diaria a las 22:00 que diga "cajón".</b> El día que se os olvide, el koala "se quedó dormido" y deja dos cosas al día siguiente. Pasa en todas las casas.</li>
+        <li><b>Un tercio cosas, un tercio planes, un tercio cosas que hace él.</b> Si cada día hay un regalo, el día 10 ya espera más y el 26 se nota el bajón. La ilusión la pone la carta del koala, no lo que valga el detalle.</li>
+        <li><b>Abrid el cajón siempre a la misma hora.</b> Por la mañana, antes del cole, funciona muy bien: se pasa el día pensando en el plan de la tarde.</li>
+        <li><b>Los vales valen hasta el 6 de enero.</b> Si llueve, alguien está malo o llegáis reventados, el plan se pasa a otro día sin drama.</li>
+        <li><b>Firmad a mano con el nombre que le ponga al koala</b> y cambiad un poco la letra. La del día 1 va sin firmar porque aún no tiene nombre.</li>
+        <li><b>Haced una foto cada día al abrir el cajón.</b> Imprimid la mejor hacia el día 20 (vale cualquier máquina de fotos de un súper o centro comercial) para la nota del 25.</li>
+        <li><b>Guardad su carta del día 13.</b> Os dice lo que de verdad quiere, y en unos años será un tesoro.</li>
+        <li><b>Si empieza a dudar de Papá Noel</b>, no insistáis. El koala sigue funcionando como juego, y muchos niños disfrutan pasando a ser cómplices.</li>
+        <li><b>El cofre no lleva un regalo grande</b>, sino un plan para las vacaciones (26 dic – 5 ene). Así no le quita protagonismo a Papá Noel ni a los Reyes, y rellena los días muertos de después.</li>
+      </ul>
+      <p style="margin-top:18px"><button class="reset" id="reset" type="button">Borrar todas las marcas</button> <span class="small" id="reset-msg"></span></p>
+    </section>
+    <section id="view-pareja" data-panel="pareja" hidden>
+      <h2 style="margin-top:4px">Pasar las marcas al otro móvil</h2>
+      <p style="margin-top:0">Cada móvil guarda sus propias marcas. Cuando uno de los dos cargue el cajón o compre algo, envía su código al otro y así los dos ven lo mismo. Las marcas se suman: nunca se borra nada.</p>
+      <div class="tonight" style="border-color:var(--teal)">
+        <div><div class="eyebrow">1 · Enviar mis marcas</div>
+          <p style="margin:4px 0 10px">Tu código ahora mismo:</p>
+          <code id="my-code" style="display:block;font:600 15px ui-monospace,Menlo,monospace;background:var(--wood);border-radius:10px;padding:10px 12px;word-break:break-all"></code>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn" id="share-btn" type="button">Enviar código</button>
+            <a class="btn ghost" id="wa-link" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+            <button class="btn ghost" id="copy-btn" type="button">Copiar</button>
+          </div>
+          <p class="small" id="share-msg" role="status" style="margin:6px 0 0"></p>
+        </div>
+      </div>
+      <div class="tonight" style="border-color:var(--teal);margin-top:12px">
+        <div><div class="eyebrow">2 · Recibir las marcas del otro</div>
+          <p style="margin:4px 0 10px">Pega aquí el código que te han enviado (puedes pegar el mensaje entero):</p>
+          <form id="recv-form" style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="recv-input" type="text" autocomplete="off" placeholder="KOALA-…" style="flex:1;min-width:0;font:15px var(--body);padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)">
+            <button class="btn" type="submit">Añadir marcas</button>
+          </form>
+          <p class="small" id="recv-msg" role="status" style="margin:6px 0 0"></p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:16px">Consejo: que uno de los dos sea el "jefe de cajón" de diario y el otro el de fin de semana. Así casi no hace falta pasarse marcas.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  const DOW = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+  // tipo: cosa | plan | el (lo hace él) ; lock: número del candado
+  const DAYS = [
+    { d: 1, t: "el", title: "Bienvenida del koala", put: "Nota 1 + un cascabel", plan: "El peque le pone nombre al koala.", prep: ["Tener ya impresas y dobladas las notas", "Calendario en su sitio, cajón 1 cargado la noche del 30"], q: "¿Me pones un nombre? Solo hay una regla: UN cajón al día." },
+    { d: 2, t: "cosa", title: "Linterna de explorador", put: "Nota 2 + llavero linterna", plan: "Que la guarde para el día 12.", prep: ["Comprobar que la linterna tiene pila"] },
+    { d: 3, t: "el", title: "Hoy elige él la cena", put: "Nota 3 (vale especial)", plan: "Cena elegida por el peque.", prep: ["Tener algo de margen en la nevera para lo que pida"] },
+    { d: 4, t: "plan", title: "Noche de peli y palomitas", put: "Nota 4 + un grano de maíz", plan: "Peli de Navidad con mantas. Recomendada: Klaus (Netflix) u Operación Regalo.", prep: ["Escribir la peli en la nota", "Bolsa de palomitas dentro del microondas antes de que abra el cajón"] },
+    { d: 5, t: "plan", title: "Montar el árbol", put: "Nota 5 + adorno de madera para pintar", plan: "Él pone la estrella y pinta su adorno.", prep: ["Sacar el árbol y los adornos", "Rotuladores o pinturas a mano"] },
+    { d: 6, t: "plan", title: "Galletas de Navidad", put: "Nota 6 + cortador de galletas pequeño", plan: "Hornear juntos. Congelar un poco de masa para el 24.", prep: ["Harina, mantequilla, azúcar, huevo (y canela o jengibre)", "ESTA NOCHE: cofre con candado bajo el árbol, con su etiqueta"] },
+    { d: 7, t: "lock", title: "Primer número del candado", put: "Nota 7 + chocolatina", plan: "Descubre el cofre bajo el árbol.", prep: ["Combinación del candado ya fijada", "Escribir el 1.er número en la casilla roja"] },
+    { d: 8, t: "plan", title: "Tren de las luces", put: "Nota 8 (billete)", plan: "Festivo: paseo para ver las luces + chocolate con churros.", prep: ["Mirar a qué hora encienden las luces en vuestra ciudad", "Elegir churrería"] },
+    { d: 9, t: "cosa", title: "Pegatinas", put: "Nota 9 + pegatinas o tatuajes de lo que le guste", plan: "Día rápido.", prep: [] },
+    { d: 10, t: "el", title: "Búsqueda del tesoro", put: "Nota 10 (pista 1: la mesa)", plan: "Mesa → nevera → su cama, donde está el premio.", prep: ["Pista 2 pegada con celo debajo de la mesa", "Pista 3 dentro de la nevera", "Sobre de cromos o cartas en su cama"] },
+    { d: 11, t: "cosa", title: "Truco de magia", put: "Nota 11 + truco de magia", plan: "Lo practica; espectáculo el fin de semana.", prep: ["Aprenderos vosotros el truco por si pide ayuda"] },
+    { d: 12, t: "plan", title: "Acampada en el salón", put: "Nota 12", plan: "Fuerte de mantas, linterna del día 2 y cuentos a oscuras.", prep: ["Mantas, cojines, pinzas de la ropa", "2 o 3 cuentos elegidos"] },
+    { d: 13, t: "el", title: "La carta", put: "Nota 13 + sobre pequeño + sello", plan: "Escribe su carta a Papá Noel o a los Reyes.", prep: ["ESTA NOCHE: retirar su carta (¡guardadla!) y dejar la tarjeta RECIBIDA"] },
+    { d: 14, t: "lock", title: "Segundo número", put: "Nota 14 + rompecabezas pequeño", plan: "Ya tiene dos números.", prep: ["Escribir el 2.º número en la casilla roja"] },
+    { d: 15, t: "el", title: "Hoy el elfo es él", put: "Nota 15 + bloc de notas adhesivas", plan: "Esconde 3 mensajes bonitos para la familia.", prep: ["Haced como que no os enteráis cuando los encontréis"] },
+    { d: 16, t: "cosa", title: "Slime del Polo Norte", put: "Nota 16 + plastilina saltarina o slime pequeño", plan: "Día rápido.", prep: [] },
+    { d: 17, t: "cosa", title: "Nuevo amigo", put: "Nota 17 + una figurita", plan: "Para su colección.", prep: [] },
+    { d: 18, t: "plan", title: "Pista de hielo o cine", put: "Nota 18 (entrada)", plan: "Plan de viernes por la tarde.", prep: ["Escribir el plan en la nota", "Mirar horarios o reservar"] },
+    { d: 19, t: "el", title: "Mercadillo con 5 €", put: "Nota 19 + billete de 5 € doblado", plan: "Elige y paga él solo su capricho.", prep: ["Buscar el mercadillo navideño más cercano"] },
+    { d: 20, t: "plan", title: "Tarde de juegos", put: "Nota 20 + un dado", plan: "Estreno del juego de mesa nuevo.", prep: ["Juego escondido a mano (Virus! o Dobble)", "Imprimir hoy la foto para el día 25"] },
+    { d: 21, t: "lock", title: "Tercer número", put: "Nota 21", plan: "La noche más larga del año: cena con velas y linternas.", prep: ["Escribir el 3.er número en la casilla roja", "Velas (o velas LED)"] },
+    { d: 22, t: "el", title: "¡Vacaciones!", put: "Nota 22 (2 vales)", plan: "Tortitas en pijama y 30 minutos más despierto.", prep: ["Ingredientes para tortitas"] },
+    { d: 23, t: "plan", title: "Se abre el cofre", put: "Nota 23", plan: "Abre el candado. Dentro, el vale del plan de vacaciones.", prep: ["Vale del cofre relleno y dentro de la caja", "Reservar o comprar las entradas del plan", "Opcional: una chocolatina dentro"] },
+    { d: 24, t: "plan", title: "Nochebuena", put: "Nota 24", plan: "Pijama bajo la almohada, galletas para Papá Noel, comida para renos y noradsanta.org.", prep: ["Pijama navideño debajo de su almohada", "Sacar la masa de galletas del congelador", "Avena + azúcar de colores (sin purpurina)"] },
+    { d: 25, t: "el", title: "Despedida del koala", put: "Nota 25 + foto pequeña impresa", plan: "El koala vuelve al Polo Norte hasta el año que viene.", prep: ["Foto impresa de un momento del mes"] }
+  ];
+  const TYPE = { cosa: ["cosa", "Detalle"], plan: ["plan", "Plan"], el: ["el", "Lo hace él"], lock: ["el", "Candado"] };
+
+  const SHOP = [
+    { h: "Lo imprescindible", items: [
+      ["Candado de combinación de 3 números", 4], ["Caja para el cofre (o caja de zapatos forrada)", 3],
+      ["Papel de 120–160 g o kraft para imprimir las notas", 3], ["Gomets o pegatinas redondas para cerrar las notas", 1.5],
+      ["Cordel o hilo de bramante", 1.5] ] },
+    { h: "Para los cajones", items: [
+      ["Cascabel (día 1)", 1], ["Llavero linterna (día 2)", 2], ["Adorno de madera para pintar (día 5)", 2],
+      ["Cortador de galletas pequeño (día 6)", 2], ["Chocolatinas pequeñas envueltas", 3], ["Pegatinas o tatuajes temporales (día 9)", 2],
+      ["Truco de magia (día 11)", 3], ["Sobre pequeño + sello (día 13)", 1], ["Rompecabezas de metal o madera (día 14)", 3],
+      ["Bloc de notas adhesivas pequeño (día 15)", 1.5], ["Slime o plastilina saltarina (día 16)", 2], ["Figurita de su colección (día 17)", 4],
+      ["Dado (día 20)", 0.5] ] },
+    { h: "Fuera del cajón", items: [
+      ["Sobre de cromos o cartas (premio del día 10)", 3], ["Juego de mesa: Virus! o Dobble (día 20)", 14],
+      ["Pijama de Navidad (día 24)", 12], ["Billete de 5 € (día 19)", 5], ["Foto impresa (día 25)", 0.5] ] },
+    { h: "Súper", items: [
+      ["Palomitas de microondas (día 4)", 1.5], ["Ingredientes de galletas (día 6)", 4], ["Ingredientes de tortitas (día 22)", 3],
+      ["Avena + azúcar de colores (día 24)", 2.5], ["Velas o velas LED (día 21)", 3] ] }
+  ];
+
+  const KEY = "adviento-koala-v1";
+  let state = { days: {}, shop: {} };
+  try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  const dateOf = (d) => new Date(2026, 11, d);
+  const dow = (d) => DOW[dateOf(d).getDay()];
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function todayIndex() {
+    const now = new Date();
+    if (now.getFullYear() !== 2026 || now.getMonth() !== 11) return now < dateOf(1) ? 0 : 99;
+    return now.getDate() > 25 ? 99 : now.getDate();
+  }
+
+  // ---------- Esta noche ----------
+  function renderTonight() {
+    const t = todayIndex();
+    const el = document.getElementById("view-noche");
+    if (t === 0) {
+      const pre = [
+        ["pre-compra", "Comprar todo lo de la lista (pestaña Compra)"],
+        ["pre-imprimir", "Imprimir el PDF de las notas en color"],
+        ["pre-recortar", "Recortar y doblar las notas en cuatro"],
+        ["pre-caja", "Preparar la caja maestra con sobres numerados del 1 al 25, en un sitio alto"],
+        ["pre-candado", "Fijar la combinación del candado y apuntarla en el móvil"],
+        ["pre-cofre", "Decidir el plan de vacaciones del cofre y mirar fechas o precios"],
+        ["pre-alarma", "Poner alarma diaria a las 22:00 que diga \"cajón\""],
+        ["pre-cajon1", "La noche del 30: cargar el cajón 1 (nota + cascabel)"]
+      ];
+      const done = pre.filter(([k]) => state.days[k]).length;
+      el.innerHTML = `
+        <div class="tonight">
+          <div class="head"><div class="bignum" aria-hidden="true">0</div>
+            <div><div class="eyebrow">Antes del 1 de diciembre</div><h3>Puesta a punto</h3>
+            <div class="when">${done} de ${pre.length} hechas · el martes 1 abre el primer cajón</div></div></div>
+          <div>${pre.map(([k, txt]) => `<label class="check"><input type="checkbox" data-k="${k}" ${state.days[k] ? "checked" : ""}><span>${txt}</span></label>`).join("")}</div>
+        </div>
+        <h2>Cómo va a ir el mes</h2>
+        <p style="margin-top:0">Cada noche, la pestaña <b>Esta noche</b> te dirá qué meter en el cajón de mañana y qué dejar preparado. Los días 7, 14 y 21 llevan los números del candado; el 23 se abre el cofre.</p>
+        ${preview(1)}`;
+    } else if (t >= 1 && t <= 25) {
+      const opens = DAYS[t - 1];
+      const next = DAYS[t];
+      el.innerHTML = `
+        <p class="small" style="margin-top:0">Hoy, ${dow(t)} ${t}, el peque abre el <b>cajón ${t}</b>: ${esc(opens.title.toLowerCase())}. ${esc(opens.plan)}</p>
+        ${next ? `<div class="eyebrow" style="margin:14px 0 8px">Esta noche, antes de dormir</div>${tonightCard(next)}` : `<div class="tonight"><div class="head"><div class="bignum">25</div><div><h3>¡Último cajón abierto!</h3><div class="when">Feliz Navidad. Guardad las notas del koala para el año que viene.</div></div></div></div>`}`;
+    } else {
+      el.innerHTML = `<div class="tonight"><div class="head"><div class="bignum">25</div><div><h3>Adviento terminado</h3><div class="when">Guardad el calendario, las notas y su carta. El koala vuelve el 1 de diciembre.</div></div></div></div>`;
+    }
+  }
+  function tonightCard(day) {
+    return `<div class="tonight">
+      <div class="head"><div class="bignum" aria-hidden="true">${day.d}</div>
+        <div><div class="eyebrow">Para el ${dow(day.d)} ${day.d}</div><h3>${esc(day.title)}</h3></div></div>
+      <dl class="kv">
+        <dt>En el cajón</dt><dd>${esc(day.put)}</dd>
+        <dt>Qué pasa</dt><dd>${esc(day.plan)}</dd>
+      </dl>
+      ${day.prep.length ? `<div><div class="eyebrow" style="margin-bottom:4px">Dejar preparado</div>${day.prep.map((p, i) => `<label class="check"><input type="checkbox" data-k="p${day.d}-${i}" ${state.days["p" + day.d + "-" + i] ? "checked" : ""}><span>${esc(p)}</span></label>`).join("")}</div>` : ""}
+      <label class="check big"><input type="checkbox" data-k="d${day.d}" ${state.days["d" + day.d] ? "checked" : ""}><span>Cajón ${day.d} cargado</span></label>
+    </div>`;
+  }
+  function preview(d) { return tonightCard(DAYS[d - 1]).replace('<div class="eyebrow">Para el', '<div class="eyebrow">La primera noche (30 nov) · para el'); }
+
+  // ---------- 25 días ----------
+  function renderDays() {
+    const t = todayIndex();
+    const box = document.getElementById("days");
+    box.innerHTML = DAYS.map((day) => {
+      const [cls, label] = TYPE[day.t];
+      const isDone = state.days["d" + day.d];
+      return `<details class="day t-${day.t}${isDone ? " done" : ""}${day.d === t ? " today" : ""}" ${day.d === t || day.d === t + 1 ? "open" : ""}>
+        <summary>
+          <span class="dnum">${day.d}</span>
+          <span style="min-width:0"><span class="dtitle">${esc(day.title)}</span><br><span class="dsub">${dow(day.d)} ${day.d} · ${esc(day.put)}</span></span>
+          <span class="chip ${cls}">${label}</span>
+        </summary>
+        <div class="body">
+          <div>${esc(day.plan)}</div>
+          ${day.prep.length ? `<div><div class="eyebrow" style="margin-bottom:2px">Dejar preparado</div>${day.prep.map((p, i) => `<label class="check"><input type="checkbox" data-k="p${day.d}-${i}" ${state.days["p" + day.d + "-" + i] ? "checked" : ""}><span>${esc(p)}</span></label>`).join("")}</div>` : ""}
+          ${day.q ? `<div class="note-quote">“${esc(day.q)}”</div>` : ""}
+          <label class="check big"><input type="checkbox" data-k="d${day.d}" ${isDone ? "checked" : ""}><span>Cajón ${day.d} cargado</span></label>
+        </div>
+      </details>`;
+    }).join("");
+    const n = DAYS.filter((x) => state.days["d" + x.d]).length;
+    document.getElementById("done-count").textContent = n;
+    document.getElementById("done-bar").style.width = (n / 25 * 100) + "%";
+  }
+
+  // ---------- Compra ----------
+  function renderShop() {
+    let total = 0, left = 0;
+    document.getElementById("shop").innerHTML = SHOP.map((g, gi) => `<section><h3>${g.h}</h3>${g.items.map(([name, p], ii) => {
+      const k = gi + "-" + ii; total += p; if (!state.shop[k]) left += p;
+      return `<label class="check"><input type="checkbox" data-s="${k}" ${state.shop[k] ? "checked" : ""}><span class="t">${esc(name)}</span><span class="price">~${p.toLocaleString("es-ES", { minimumFractionDigits: p % 1 ? 2 : 0 })} €</span></label>`;
+    }).join("")}</section>`).join("");
+    document.getElementById("shop-total").textContent = `Total orientativo: ~${Math.round(total)} € · Falta por comprar: ~${Math.round(left)} € (sin contar el plan del cofre ni las salidas)`;
+  }
+
+  function renderAll() { renderTonight(); renderDays(); renderShop(); renderSync(); }
+
+  document.addEventListener("change", (e) => {
+    const i = e.target;
+    if (i.dataset.k) { state.days[i.dataset.k] = i.checked; save(); renderTonight(); renderDays(); }
+    if (i.dataset.s) { state.shop[i.dataset.s] = i.checked; save(); renderShop(); }
+  });
+
+  const tabs = document.querySelectorAll("nav.tabs button");
+  function show(v) {
+    tabs.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === v)));
+    document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== v; });
+  }
+  tabs.forEach((b) => b.addEventListener("click", () => { show(b.dataset.view); try { history.replaceState(null, "", "#" + b.dataset.view); } catch (e) {} }));
+  const h = (location.hash || "").slice(1);
+  if (["noche", "dias", "compra", "reglas", "pareja"].includes(h)) show(h);
+  window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (["noche", "dias", "compra", "reglas", "pareja"].includes(v)) show(v); });
+
+  let armed = false;
+  document.getElementById("reset").addEventListener("click", (e) => {
+    const msg = document.getElementById("reset-msg");
+    if (!armed) { armed = true; e.target.textContent = "Pulsa otra vez para confirmar"; msg.textContent = ""; return; }
+    state = { days: {}, shop: {} }; save(); renderAll(); armed = false;
+    e.target.textContent = "Borrar todas las marcas"; msg.textContent = "Marcas borradas.";
+  });
+
+
+  // ---------- Entre los dos: código de marcas ----------
+  function allKeys() {
+    const k = ["pre-compra","pre-imprimir","pre-recortar","pre-caja","pre-candado","pre-cofre","pre-alarma","pre-cajon1"].map((x) => ["days", x]);
+    DAYS.forEach((day) => { k.push(["days", "d" + day.d]); day.prep.forEach((_, i) => k.push(["days", "p" + day.d + "-" + i])); });
+    SHOP.forEach((g, gi) => g.items.forEach((_, ii) => k.push(["shop", gi + "-" + ii])));
+    return k;
+  }
+  function makeCode() {
+    const keys = allKeys(); let hex = "";
+    for (let i = 0; i < keys.length; i += 4) {
+      let n = 0;
+      for (let j = 0; j < 4; j++) { const kk = keys[i + j]; if (kk && state[kk[0]][kk[1]]) n |= 1 << j; }
+      hex += n.toString(16);
+    }
+    return "KOALA-" + hex.replace(/0+$/, "") ;
+  }
+  function applyCode(text) {
+    const m = /KOALA-([0-9a-f]*)/i.exec(text || "");
+    if (!m) return -1;
+    const keys = allKeys(), hex = m[1].toLowerCase(); let added = 0;
+    for (let c = 0; c < hex.length; c++) {
+      const n = parseInt(hex[c], 16);
+      for (let j = 0; j < 4; j++) {
+        const kk = keys[c * 4 + j];
+        if (kk && (n >> j) & 1 && !state[kk[0]][kk[1]]) { state[kk[0]][kk[1]] = true; added++; }
+      }
+    }
+    save(); renderAll(); return added;
+  }
+  function shareText() { return "Marcas del calendario del koala. Abre la app, pestaña «Entre los dos», y pega esto: " + makeCode(); }
+  function renderSync() {
+    document.getElementById("my-code").textContent = makeCode();
+    document.getElementById("wa-link").href = "https://wa.me/?text=" + encodeURIComponent(shareText());
+  }
+  document.addEventListener("change", (e) => { if (e.target.dataset && (e.target.dataset.k || e.target.dataset.s)) renderSync(); });
+  document.getElementById("share-btn").addEventListener("click", async () => {
+    const msg = document.getElementById("share-msg");
+    if (navigator.share) {
+      try { await navigator.share({ text: shareText() }); msg.textContent = "Código enviado."; return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    msg.textContent = "Tu móvil no deja compartir desde aquí. Usa el botón de WhatsApp o Copiar.";
+  });
+  document.getElementById("copy-btn").addEventListener("click", async () => {
+    const msg = document.getElementById("share-msg");
+    try { await navigator.clipboard.writeText(shareText()); msg.textContent = "Copiado. Pégalo en un mensaje."; }
+    catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById("my-code"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "Código seleccionado: cópialo con el menú del móvil.";
+    }
+  });
+  document.getElementById("recv-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const n = applyCode(document.getElementById("recv-input").value);
+    const msg = document.getElementById("recv-msg");
+    if (n < 0) msg.textContent = "No encuentro ningún código. Tiene que empezar por KOALA-.";
+    else { msg.textContent = n ? "Listo: " + n + " marcas nuevas añadidas." : "Ya tenías todas esas marcas."; document.getElementById("recv-input").value = ""; }
+  });
+  renderAll();
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+})();
+</script>
+
+</body>
+</html>
